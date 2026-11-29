@@ -5,6 +5,12 @@ public static class SkillDescriptions
     public static Dictionary<int, SkillDescription> skillDescriptions = new Dictionary<int, SkillDescription>()
     {
         // Aggressive skills
+        {
+            11,
+            new SkillDescription(
+            "Threaten",
+            $"Deal {Threaten.motionValue}% of Atk as damage."
+            ) },
         { 
             2, 
             new SkillDescription(
@@ -25,6 +31,12 @@ public static class SkillDescriptions
             ) },
 
         // Intimidating skills
+        {
+            13,
+            new SkillDescription(
+            "Tackle",
+            $"Deal {Tackle.motionValue}% of Max HP as damage."
+            ) },
         { 
             4, 
             new SkillDescription(
@@ -45,6 +57,12 @@ public static class SkillDescriptions
             ) },
 
         // Conniving skills
+        {
+            12,
+            new SkillDescription(
+            "Trip",
+            $"Deal {Trip.motionValue}% of Def as damage."
+            ) },
         { 
             0, 
             new SkillDescription(

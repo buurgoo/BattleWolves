@@ -1,10 +1,12 @@
+using System;
+
 public abstract class AutoBattleWolf : BattleWolfUI
 {
     public override PlayerStats playerStats
     {
         get
         {
-            return new PlayerStats(10);
+            return new PlayerStats(WolfSessionData.level);
         }
     }
 

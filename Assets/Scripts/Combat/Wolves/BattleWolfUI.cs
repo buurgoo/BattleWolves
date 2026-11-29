@@ -16,13 +16,15 @@ public abstract class BattleWolfUI : BattleWolf
         return damage;
     }
 
-    public override void TakeDirectDamage(int attackDamage)
+    public override int TakeDirectDamage(int attackDamage)
     {
-        base.TakeDirectDamage(attackDamage);
-        ui.displayDamage.Invoke(attackDamage, playerId, true);
+        int damage = base.TakeDirectDamage(attackDamage);
+        ui.displayDamage.Invoke(damage, playerId, true);
         ui.displayHP.Invoke(CurrentHP(), MaxHP(), playerId);
 
         //if (CurrentHP() == 0) { ui.displayGameOver.Invoke(!playerId); }
+
+        return damage;
     }
 
     public override int Heal(float heal)

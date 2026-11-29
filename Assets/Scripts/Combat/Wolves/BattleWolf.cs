@@ -59,6 +59,8 @@ public abstract class BattleWolf : MonoBehaviour
                 }
             }
         }
+        Skill skill = (Skill)Activator.CreateInstance(skills[0]);
+        type = skill.skillType;
     }
 
     private void InitBaselineStats()
@@ -168,7 +170,7 @@ public abstract class BattleWolf : MonoBehaviour
     public virtual int TakeSkillDamage(int attackDamage)
     {
         float defMultiplier = _baselineDef * (1 + _bonusDef);
-        int damage = (int)(attackDamage * (1 - defMultiplier / (defMultiplier + 250)));
+        int damage = (int)(attackDamage * (1 - defMultiplier / (defMultiplier + 10)));
         _currentHP -= damage;
         //Debug.Log($"Wolf HP: {_currentHP}/{_maxHP}");
 
@@ -181,9 +183,10 @@ public abstract class BattleWolf : MonoBehaviour
         return damage;
     }
 
-    public virtual void TakeDirectDamage(int attackDamage)
+    public virtual int TakeDirectDamage(int attackDamage)
     {
-        _currentHP -= attackDamage;
+        int damage = (int)((float)(attackDamage * playerStats.level) / 10f);
+        _currentHP -= damage;
         //Debug.Log($"Wolf HP: {_currentHP}/{_maxHP}");
 
         if (_currentHP < 0)
@@ -191,6 +194,7 @@ public abstract class BattleWolf : MonoBehaviour
             _currentHP = 0;
             //Debug.Log("Wolf dead");
         }
+        return damage;
     }
 
     public abstract void SelectSkill();

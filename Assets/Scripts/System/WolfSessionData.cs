@@ -7,13 +7,12 @@ namespace System
     {
         public static readonly Dictionary<HuntingGroundsItems, int> FridgeItems = new();
 
-        public static int level = 10;
+        public static int level = 1;
         public static int Money = 10000; // Temp value for debug
         
         public static float hp = 100f;
         
         public static float currentXP = 0f;
-        public static float requiredXP = 100f;
 
         public static Type skill1 = typeof(Bite);
         public static Type skill2 = typeof(Scratch);
@@ -24,7 +23,7 @@ namespace System
         public static float hungry = 0f;
         public static float stinky = 0f;
         public static float bloodthirst = 0f;
-        public static float currenthp = 0f;
+        public static float currenthp = 1000000f;
 
         public static void SaveNeeds(float currentSleepy, float currentHungry, float currentStinky, float currentBloodthirst)
         {
@@ -38,12 +37,13 @@ namespace System
         {
             currentXP += xpGain;
             Money += moneyGain;
+            int requiredXP = LevelScalings.levelScalings[level].XP;
 
-            while (currentXP >= requiredXP)
+            while (currentXP >= requiredXP && level < 10)
             {
                 currentXP -= requiredXP;
                 level++;
-                requiredXP *= 1.2f;
+                requiredXP = LevelScalings.levelScalings[level].XP;
             }
         }
 

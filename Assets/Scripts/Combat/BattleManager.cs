@@ -9,7 +9,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private CombatUI ui;
     
     [Header("Match Rewards")]
-    [SerializeField] private float winXPReward = 50f;
+    [SerializeField] private int winXPReward = 50;
     [SerializeField] private int winMoneyReward = 25;
 
     private bool _currentTurn = false;
@@ -118,7 +118,7 @@ public class BattleManager : MonoBehaviour
             bool player2Won = player1.CurrentHP() <= 0;
             BattleWolf winner = player2Won ? player2 : player1;
 
-            float awardedXP = 0f;
+            int awardedXP = 0;
             int awardedMoney = 0;
 
             if (!player2Won)

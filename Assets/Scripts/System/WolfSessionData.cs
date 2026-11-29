@@ -12,7 +12,7 @@ namespace System
         
         public static float hp = 100f;
         
-        public static float currentXP = 0f;
+        public static int currentXP = 0;
 
         public static Type skill1 = typeof(Bite);
         public static Type skill2 = typeof(Scratch);
@@ -33,7 +33,7 @@ namespace System
             bloodthirst = Mathf.Clamp(currentBloodthirst, 0f, 100f);
         }
         
-        public static void AddRewards(float xpGain, int moneyGain)
+        public static void AddRewards(int xpGain, int moneyGain)
         {
             currentXP += xpGain;
             Money += moneyGain;

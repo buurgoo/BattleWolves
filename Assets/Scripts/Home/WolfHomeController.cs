@@ -6,6 +6,9 @@ public class WolfHomeController : MonoBehaviour
 {
     [SerializeField] private WolfState currentState = WolfState.Idle;
     [SerializeField] private Vector3 spawnPosition = new Vector3(-5f, -2.595012f, 0f);
+    [SerializeField] private float furthestLeftPos = -5f;
+    [SerializeField] private float furthestRightPos = 6f;
+
     private BaseWolfState activeState;
 
     public InputAction moveToPositionAction;
@@ -20,9 +23,9 @@ public class WolfHomeController : MonoBehaviour
     private SpriteRenderer sprite;
     private int faceDirection = 1;
 
-    [SerializeField] private int level = 1;
-    [SerializeField] private int currentXP = 0;
-    [SerializeField] private int requiredXP = 340125;
+    private int level = WolfSessionData.level;
+    private int currentXP = WolfSessionData.currentXP;
+    private int requiredXP = LevelScalings.levelScalings[WolfSessionData.level].XP;
 
     [Header("Wolf Stats")]
     [SerializeField, Range(0, 100)] private float hp = 100f;
@@ -99,11 +102,12 @@ public class WolfHomeController : MonoBehaviour
         }
         else
         {
+            // If Idle -> Wander
             if (currentState == WolfState.Idle)
             {
-                if (UnityEngine.Random.Range(0f, 1f) < 0.0005f)
+                if (UnityEngine.Random.Range(0f, 1f) < 0.005f)
                 {
-                    targetPos = rb.position.x + UnityEngine.Random.Range(-3f, 3f);
+                    targetPos = UnityEngine.Random.Range(furthestLeftPos, furthestRightPos);
                 }
             }
             if (currentState != WolfState.Eat &&

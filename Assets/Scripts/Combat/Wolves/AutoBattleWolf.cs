@@ -2,11 +2,13 @@ using System;
 
 public abstract class AutoBattleWolf : BattleWolfUI
 {
+    public int level = WolfSessionData.level;
+
     public override PlayerStats playerStats
     {
         get
         {
-            return new PlayerStats(WolfSessionData.level);
+            return new PlayerStats(level);
         }
     }
 

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public abstract class BattleWolf : MonoBehaviour
 {
-    [SerializeField] protected BattleManager battleManager;
+    [SerializeField] public BattleManager battleManager;
     
     public List<string> usedSkills = new List<string>();
 
@@ -90,7 +90,7 @@ public abstract class BattleWolf : MonoBehaviour
 
         _maxHP = _baselineHP;
         _currentHP = (int)((float)_maxHP * (float)playerStats.startRemainingHP);
-        Debug.Log($"start hp: {playerStats.startRemainingHP}");
+        //Debug.Log($"Start hp: {_maxHP}");
     }
 
     public virtual void OnAwake() { }

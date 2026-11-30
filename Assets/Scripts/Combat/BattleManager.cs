@@ -1,5 +1,6 @@
-using UnityEngine;
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class BattleManager : MonoBehaviour
 {
@@ -7,10 +8,11 @@ public class BattleManager : MonoBehaviour
     [SerializeField] public BattleWolf player2;
 
     [SerializeField] private CombatUI ui;
-    
+
     [Header("Match Rewards")]
-    [SerializeField] private int winXPReward = 50;
-    [SerializeField] private int winMoneyReward = 25;
+    private int level;
+    private int winXPReward;
+    private int winMoneyReward;
 
     private bool _currentTurn = false;
     private bool _isCombatOver = false;
@@ -18,11 +20,24 @@ public class BattleManager : MonoBehaviour
     public void Start()
     {   
         player1.Init();
-        player2.Init();
+        //player2.Init();
     }
 
-    public void StartCombat() 
+    public void StartCombat(int level) 
     {
+        this.level = level;
+
+        AutoBattleWolf player2 = gameObject.AddComponent(BattlesInfo.battles[level].oponent) as AutoBattleWolf;
+        this.player2 = player2;
+        player2.battleManager = this;
+        player2.playerId = true;
+        player2.level = BattlesInfo.battles[level].level;
+        player2.ui = ui;
+        player2.Init();
+
+        winXPReward = BattlesInfo.battles[level].XP;
+        winMoneyReward = BattlesInfo.battles[level].money;
+
         ui.displayHP.Invoke(player1.CurrentHP(), player1.MaxHP(), false);
         ui.displayHP.Invoke(player2.CurrentHP(), player2.MaxHP(), true);
 
@@ -126,6 +141,7 @@ public class BattleManager : MonoBehaviour
                 awardedXP = winXPReward;
                 awardedMoney = winMoneyReward;
                 System.WolfSessionData.AddRewards(awardedXP, awardedMoney);
+                WolfSessionData.BeatLevel(level);
             }
 
             ui.ShowEndCombatPopup(

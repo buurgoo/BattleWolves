@@ -6,6 +6,7 @@ namespace System
     public static class WolfSessionData
     {
         public static readonly Dictionary<HuntingGroundsItems, int> FridgeItems = new();
+        public static bool[] beatLevels = new bool[15];
 
         public static int level = 1;
         public static int Money = 10000; // Temp value for debug
@@ -45,6 +46,11 @@ namespace System
                 level++;
                 requiredXP = LevelScalings.levelScalings[level].XP;
             }
+        }
+
+        public static void BeatLevel(int level)
+        {
+            beatLevels[level] = true;
         }
 
         public static PlayerStats BuildBattleStats()

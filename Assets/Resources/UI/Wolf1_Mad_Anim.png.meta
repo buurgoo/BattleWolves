@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fcfbb555bf259d846ac46f8da83f480a
+guid: 1e440ba08206b7046afd9f126c405c0b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8415527771307994928
-    second: Wolf2_Mad_Anim_0
+      213: 602094748142933478
+    second: Wolf1_Mad_Anim_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Wolf2_Mad_Anim_0
+      name: Wolf1_Mad_Anim_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0d090c1541a063b80800000000000000
-      internalID: -8415527771307994928
+      spriteID: 6e51030cbf11b5800800000000000000
+      internalID: 602094748142933478
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Wolf2_Mad_Anim_0: -8415527771307994928
+      Wolf1_Mad_Anim_0: 602094748142933478
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

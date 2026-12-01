@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 559eb2ce8b6876144a6b649ea2c62880
+guid: 76c417251e9f9514e9d4781535516ef4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3738020382640325090
-    second: Button_Shop_Dark_0
+      213: 4574283124167620120
+    second: Wolf3_Face_Static_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 15
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Button_Shop_Dark_0
+      name: Wolf3_Face_Static_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 11
-        height: 11
+        width: 9
+        height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2e1427eabbd10e330800000000000000
-      internalID: 3738020382640325090
+      spriteID: 816331e044e1b7f30800000000000000
+      internalID: 4574283124167620120
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Button_Shop_Dark_0: 3738020382640325090
+      Wolf3_Face_Static_0: 4574283124167620120
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

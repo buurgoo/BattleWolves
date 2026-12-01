@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: aa11ee501495767469ecc2be0b1d4f0c
+guid: 4931402959f9dd044ae4151c18b75e81
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4574283124167620120
-    second: Wolf3_Face_Static_0
+      213: -117628026319154655
+    second: Wolf2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Wolf3_Face_Static_0
+      name: Wolf2_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 9
-        height: 9
+        width: 49
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 816331e044e1b7f30800000000000000
-      internalID: 4574283124167620120
+      spriteID: 122dd9beee91e5ef0800000000000000
+      internalID: -117628026319154655
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Wolf3_Face_Static_0: 4574283124167620120
+      Wolf2_0: -117628026319154655
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

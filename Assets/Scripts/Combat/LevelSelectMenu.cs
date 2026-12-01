@@ -7,15 +7,15 @@ public class LevelSelectMenu : MonoBehaviour
     public InputAction moveAction;
 
     private float basePos;
-    private float upperLimit = 340;
-    private float lowerLimit = -320;
+    [SerializeField] private float upperLimit = 0;
+    [SerializeField] private float lowerLimit = 0;
 
     private void Update()
     {
         float move = moveAction.ReadValue<float>();
         if (move > 0 && transform.position.y > basePos + upperLimit) { return; }
         if (move < 0 && transform.position.y < basePos + lowerLimit) { return; }
-        transform.position += new Vector3(0, move * 2, 0);
+        transform.position += new Vector3(0, move * 4, 0);
     }
 
     private void Start()

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5a140e62f681871468dc6b1b06197ba0
+guid: ce2153f5d64fa0b4b8c61547eeccb2f0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5492142839146213198
-    second: Button_Rect_Dark_0
+      213: 8452875426927410857
+    second: Wolf3_Mad_Anim_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 15
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Button_Rect_Dark_0
+      name: Wolf3_Mad_Anim_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 25
-        height: 13
+        width: 27
+        height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2b01cf8bf2df7c3b0800000000000000
-      internalID: -5492142839146213198
+      spriteID: 9aef2a06a65ae4570800000000000000
+      internalID: 8452875426927410857
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Button_Rect_Dark_0: -5492142839146213198
+      Wolf3_Mad_Anim_0: 8452875426927410857
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

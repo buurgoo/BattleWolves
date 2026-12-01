@@ -138,7 +138,7 @@ public class BattleManager : MonoBehaviour
 
             if (!player2Won)
             {
-                awardedXP = winXPReward;
+                if (!WolfSessionData.beatLevels[level]) { awardedXP = winXPReward; }
                 awardedMoney = winMoneyReward;
                 System.WolfSessionData.AddRewards(awardedXP, awardedMoney);
                 WolfSessionData.BeatLevel(level);

@@ -1781,6 +1781,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WolfController
   currentState: 0
   spawnPosition: {x: -5, y: -2.595012, z: 0}
+  furthestLeftPos: -5
+  furthestRightPos: 6
   moveToPositionAction:
     m_Name: Move To Position
     m_Type: 0
@@ -1817,14 +1819,12 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
-  level: 1
-  currentXP: 0
-  requiredXP: 340125
   hp: 100
   sleepy: 0
   hungry: 0
   stinky: 0
   bloodthirst: 0
+  feedingManager: {fileID: 0}
 --- !u!61 &434914702
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1863,7 +1863,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.4, y: 1.2}
+    oldSize: {x: 3.2, y: 2.3333333}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1947,7 +1947,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5463189583543264802, guid: 9df5566707cf446029bc4996108c674a, type: 3}
+  m_Sprite: {fileID: -2886789852533199537, guid: 3972bc08a105cf5408c46551a0f4af6e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3946,7 +3946,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33eb76aec62434bcda8126dfcdb46e16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChange
-  nextScene: Bedroom
+  nextScene: Kitchen
 --- !u!114 &1210400731
 MonoBehaviour:
   m_ObjectHideFlags: 0

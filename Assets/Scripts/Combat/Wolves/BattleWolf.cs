@@ -166,6 +166,10 @@ public abstract class BattleWolf : MonoBehaviour
     {
         return (int)(_maxHP * motionValue);
     }
+    public int CalculateCurrentHPSkillDamage(float motionValue)
+    {
+        return (int)(_currentHP * motionValue);
+    }
 
     public virtual int TakeSkillDamage(int attackDamage)
     {

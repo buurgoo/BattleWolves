@@ -28,11 +28,18 @@ public class BattleManager : MonoBehaviour
         this.level = level;
 
         AutoBattleWolf player2 = gameObject.AddComponent(BattlesInfo.battles[level].oponent) as AutoBattleWolf;
-        this.player2 = player2;
+        if (player2 is AutoBattleWolfRandom)
+        {
+            AutoBattleWolfRandom player2rand = (AutoBattleWolfRandom)player2;
+            player2rand.randomSeed = BattlesInfo.battles[level].Id;
+            player2 = player2rand;
+        }
         player2.battleManager = this;
         player2.playerId = true;
         player2.level = BattlesInfo.battles[level].level;
         player2.ui = ui;
+        this.player2 = player2;
+
         player2.Init();
 
         winXPReward = BattlesInfo.battles[level].XP;
@@ -139,7 +146,8 @@ public class BattleManager : MonoBehaviour
             if (!player2Won)
             {
                 if (!WolfSessionData.beatLevels[level]) { awardedXP = winXPReward; }
-                awardedMoney = winMoneyReward;
+                else { awardedMoney += level * 3; }
+                awardedMoney += winMoneyReward;
                 System.WolfSessionData.AddRewards(awardedXP, awardedMoney);
                 WolfSessionData.BeatLevel(level);
             }

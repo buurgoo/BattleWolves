@@ -29,6 +29,6 @@ public class AutoBattleWolfAggressive : AutoBattleWolf
             selectedSkill = new Rage();
         }
 
-        battleManager.PlayerSelectedSkill(this);
+        base.SelectSkill();
     }
 }

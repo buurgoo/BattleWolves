@@ -20,15 +20,15 @@ public class LevelSelectButton : MonoBehaviour
         button.onClick.AddListener(OnClick);
 
         
-        if (WolfSessionData.beatLevels[level])
+        if (WolfSessionData.beatLevels[level - 1])
         {
             GetComponent<Image>().sprite = previousLevel;
         }
-        else if (level > 12 && WolfSessionData.beatLevels[12])
+        else if (level > 12 && WolfSessionData.beatLevels[11])
         {
             GetComponent<Image>().sprite = nextLevel;
         }
-        else if (level > 1 && !WolfSessionData.beatLevels[level - 1])
+        else if (level > 1 && !WolfSessionData.beatLevels[level - 2])
         {
             button.enabled = false;
             gameObject.SetActive(false);

@@ -50,7 +50,7 @@ namespace System
 
         public static void BeatLevel(int level)
         {
-            beatLevels[level] = true;
+            beatLevels[level - 1] = true;
         }
 
         public static PlayerStats BuildBattleStats()

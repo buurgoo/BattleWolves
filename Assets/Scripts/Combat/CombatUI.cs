@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -12,7 +13,11 @@ public class CombatUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI player2HP;
 
     [SerializeField] private TextMeshProUGUI player1Damage;
+    private Stack<string> player1DamageStack = new Stack<string>();
+    private bool player1DamageDisplaying = false;
     [SerializeField] private TextMeshProUGUI player2Damage;
+    private Stack<string> player2DamageStack = new Stack<string>();
+    private bool player2DamageDisplaying = false;
 
     [SerializeField] private TextMeshProUGUI player1Attack;
     [SerializeField] private TextMeshProUGUI player2Attack;
@@ -51,6 +56,41 @@ public class CombatUI : MonoBehaviour
         endCombatPopup.SetActive(false);
     }
 
+    public void Update()
+    {
+        if (player1DamageStack.Count != 0 && !player1DamageDisplaying)
+        {
+            player1DamageDisplaying = true;
+            ShowDamage(false);
+        }
+        if (player2DamageStack.Count != 0 && !player2DamageDisplaying)
+        {
+            player2DamageDisplaying = true;
+            ShowDamage(true);
+        }
+    }
+
+    private void ShowDamage(bool player)
+    {
+        TextMeshProUGUI playerDamage;
+        Stack<string> stack;
+        if (!player) { playerDamage = player1Damage; stack = player1DamageStack; }
+        else { playerDamage = player2Damage; stack = player2DamageStack; }
+
+        playerDamage.text = stack.Pop();
+        playerDamage.CrossFadeAlpha(1f, 0f, false);
+        playerDamage.CrossFadeAlpha(0f, 1f, false);
+        StartCoroutine(WaitForFade());
+
+        if (!player) { player1DamageDisplaying = false; }
+        else { player2DamageDisplaying = false; }
+    }
+
+    private IEnumerator WaitForFade()
+    {
+        yield return new WaitForSeconds(1f);
+    }
+
     public void SetSkillButtonText(System.Type skillType1, System.Type skillType2, 
                                    System.Type skillType3, System.Type skillType4)
     {
@@ -81,11 +121,8 @@ public class CombatUI : MonoBehaviour
 
     private void DisplayDamage(int damage, bool player, bool negative)
     {
-        TextMeshProUGUI playerDamage;
-        if (!player) { playerDamage = player1Damage; }
-        else { playerDamage = player2Damage; }
-
-        playerDamage.text += negative ? $" -{damage}" : $" +{damage}";
+        if (!player) { player1DamageStack.Push(negative ? $" -{damage}" : $" +{damage}"); }
+        else { player2DamageStack.Push(negative ? $" -{damage}" : $" +{damage}"); }
     }
 
     private void DisplayAttack(Skill skill, bool player)
@@ -95,6 +132,8 @@ public class CombatUI : MonoBehaviour
         else { playerAttack = player2Attack; }
 
         playerAttack.text = SkillDescriptions.skillDescriptions[skill.skillId].name;
+        playerAttack.CrossFadeAlpha(1f, 0f, false);
+        playerAttack.CrossFadeAlpha(0f, 1f, false);
     }
 
     private void DisplayEffects(LingeringSkill[] skills, bool player)
@@ -109,7 +148,7 @@ public class CombatUI : MonoBehaviour
             if (skill != null && skill.isActive)
             {
                 text += SkillDescriptions.skillDescriptions[skill.skillId].effect_name;
-                text += $" {skill.remainingTicks}/{skill.totalTicks} | ";
+                text += $" {skill.remainingTicks}/{skill.totalTicks} \n";
             }
         }
         playerEffects.text = text;

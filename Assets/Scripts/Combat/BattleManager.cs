@@ -6,6 +6,7 @@ public class BattleManager : MonoBehaviour
 {
     [SerializeField] public BattleWolf player1;
     [SerializeField] public BattleWolf player2;
+    [SerializeField] private GameObject player2sprite;
 
     [SerializeField] private CombatUI ui;
 
@@ -41,6 +42,9 @@ public class BattleManager : MonoBehaviour
         this.player2 = player2;
 
         player2.Init();
+
+        Sprite player2intendedSprite = Resources.Load($"Wolves/Wolf_{player2.type.ToString()}", typeof(Sprite)) as Sprite;
+        player2sprite.GetComponent<SpriteRenderer>().sprite = player2intendedSprite;
 
         winXPReward = BattlesInfo.battles[level].XP;
         winMoneyReward = BattlesInfo.battles[level].money;

@@ -51,6 +51,6 @@ public class AutoBattleWolfRandom : AutoBattleWolf
     {
         System.Type skillType = skills[UnityEngine.Random.Range(0, 3)];
         selectedSkill = (Skill)Activator.CreateInstance(skillType);
-        battleManager.PlayerSelectedSkill(this);
+        base.SelectSkill();
     }
 }

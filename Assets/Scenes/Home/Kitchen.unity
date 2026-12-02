@@ -10930,6 +10930,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FeedingManager
   wolf: {fileID: 1538682090}
   feedingMenu: {fileID: 787944833}
+  foodButtons:
+  - {fileID: 1075652428}
+  - {fileID: 634135063}
+  - {fileID: 978052005}
+  - {fileID: 1427245798}
+  - {fileID: 13392938}
+  - {fileID: 1451285294}
+  - {fileID: 1528138816}
+  - {fileID: 1879456941}
+  - {fileID: 1162174397}
+  - {fileID: 2041260737}
+  - {fileID: 1064264410}
+  - {fileID: 537777267}
+  - {fileID: 146288400}
+  - {fileID: 2137826737}
 --- !u!4 &1991394773
 Transform:
   m_ObjectHideFlags: 0

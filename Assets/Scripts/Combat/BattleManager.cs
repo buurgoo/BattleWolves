@@ -165,6 +165,8 @@ public class BattleManager : MonoBehaviour
         {
             _isCombatOver = true;
             bool player2Won = player1.CurrentHP() <= 0;
+            if (player2Won) { Dim(false); }
+            else { Dim(true); }
             BattleWolf winner = player2Won ? player2 : player1;
 
             int awardedXP = 0;

@@ -149,7 +149,7 @@ public class CombatUI : MonoBehaviour
     {
         TextMeshProUGUI playerHP;
         Animator animator;
-        if (!player) { playerHP = player1HP; animator = player2animator; }
+        if (!player) { playerHP = player1HP; animator = player1animator; }
         else { playerHP = player2HP; animator = player2animator; }
 
         playerHP.text = $"HP: {currentPlayerHP}/{maxPlayerHP}";
@@ -166,7 +166,7 @@ public class CombatUI : MonoBehaviour
     {
         TextMeshProUGUI playerAttack;
         Animator animator;
-        if (!player) { playerAttack = player1Attack; animator = player2animator; }
+        if (!player) { playerAttack = player1Attack; animator = player1animator; }
         else { playerAttack = player2Attack; animator = player2animator; }
 
         animator.SetTrigger("attack");

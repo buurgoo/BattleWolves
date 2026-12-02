@@ -9,6 +9,11 @@ using UnityEngine.UI;
 
 public class CombatUI : MonoBehaviour
 {
+    [SerializeField] private GameObject player1obj;
+    [SerializeField] private GameObject player2obj;
+    private Animator player1animator;
+    private Animator player2animator;
+
     [SerializeField] private TextMeshProUGUI player1HP;
     [SerializeField] private TextMeshProUGUI player2HP;
 
@@ -54,6 +59,9 @@ public class CombatUI : MonoBehaviour
 
         backToHomeButton.onClick.AddListener(ReturnToHome);
         endCombatPopup.SetActive(false);
+
+        player1animator = player1obj.GetComponent<Animator>();
+        player2animator = player2obj.GetComponent<Animator>();
     }
 
     public void Update()
@@ -70,14 +78,41 @@ public class CombatUI : MonoBehaviour
         }
     }
 
+    public void SetAnimator(bool player, string wolfType)
+    {
+        if (!player)
+        {
+            player1animator.runtimeAnimatorController = Resources.Load($"Animations/BattleWolf{wolfType}") as RuntimeAnimatorController;
+        }
+        else
+        {
+            player2animator.runtimeAnimatorController = Resources.Load($"Animations/BattleWolf{wolfType}") as RuntimeAnimatorController;
+        }
+    }
+
     private void ShowDamage(bool player)
     {
         TextMeshProUGUI playerDamage;
         Stack<string> stack;
-        if (!player) { playerDamage = player1Damage; stack = player1DamageStack; }
-        else { playerDamage = player2Damage; stack = player2DamageStack; }
+        Animator animator;
+        if (!player) 
+        { 
+            playerDamage = player1Damage; 
+            stack = player1DamageStack;
+            animator = player1animator;
+        }
+        else 
+        { 
+            playerDamage = player2Damage; 
+            stack = player2DamageStack;
+            animator = player2animator;
+        }
 
-        playerDamage.text = stack.Pop();
+        string text = stack.Pop();
+        if (text[0] == '+') { animator.SetTrigger("heal"); }
+        else { animator.SetTrigger("take_damage"); }
+
+        playerDamage.text = text;
         playerDamage.CrossFadeAlpha(1f, 0f, false);
         playerDamage.CrossFadeAlpha(0f, 1f, false);
         StartCoroutine(WaitForFade());
@@ -113,10 +148,12 @@ public class CombatUI : MonoBehaviour
     private void DisplayHP(int currentPlayerHP, int maxPlayerHP, bool player)
     {
         TextMeshProUGUI playerHP;
-        if (!player) { playerHP = player1HP; }
-        else { playerHP = player2HP; }
+        Animator animator;
+        if (!player) { playerHP = player1HP; animator = player2animator; }
+        else { playerHP = player2HP; animator = player2animator; }
 
         playerHP.text = $"HP: {currentPlayerHP}/{maxPlayerHP}";
+        if (currentPlayerHP == 0) { animator.SetTrigger("lose"); }
     }
 
     private void DisplayDamage(int damage, bool player, bool negative)
@@ -128,9 +165,11 @@ public class CombatUI : MonoBehaviour
     private void DisplayAttack(Skill skill, bool player)
     {
         TextMeshProUGUI playerAttack;
-        if (!player) { playerAttack = player1Attack; }
-        else { playerAttack = player2Attack; }
+        Animator animator;
+        if (!player) { playerAttack = player1Attack; animator = player2animator; }
+        else { playerAttack = player2Attack; animator = player2animator; }
 
+        animator.SetTrigger("attack");
         playerAttack.text = SkillDescriptions.skillDescriptions[skill.skillId].name;
         playerAttack.CrossFadeAlpha(1f, 0f, false);
         playerAttack.CrossFadeAlpha(0f, 1f, false);

@@ -41,6 +41,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Shadows
+    uniqueID: 1908677441
+    locked: 0
   - name: Wolves
     uniqueID: 1216679871
     locked: 0

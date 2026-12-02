@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +7,9 @@ public class BattleManager : MonoBehaviour
 {
     [SerializeField] public BattleWolf player1;
     [SerializeField] public BattleWolf player2;
-    [SerializeField] private GameObject player2sprite;
+
+    [SerializeField] private GameObject player1shadow;
+    [SerializeField] private GameObject player2shadow;
 
     [SerializeField] private CombatUI ui;
 
@@ -43,8 +46,7 @@ public class BattleManager : MonoBehaviour
 
         player2.Init();
 
-        Sprite player2intendedSprite = Resources.Load($"Wolves/Wolf_{player2.type.ToString()}", typeof(Sprite)) as Sprite;
-        player2sprite.GetComponent<SpriteRenderer>().sprite = player2intendedSprite;
+        ui.SetAnimator(true, player2.type.ToString());
 
         winXPReward = BattlesInfo.battles[level].XP;
         winMoneyReward = BattlesInfo.battles[level].money;
@@ -59,6 +61,18 @@ public class BattleManager : MonoBehaviour
     {
         if (_currentTurn) { _currentTurn = false; }
         else _currentTurn = true;
+    }
+
+    private void LightUp(bool player)
+    {
+        if (!player) { player1shadow.GetComponent<SpriteRenderer>().color = Color.white; }
+        else { player2shadow.GetComponent<SpriteRenderer>().color = Color.white; }
+    }
+
+    private void Dim(bool player)
+    {
+        if (!player) { player1shadow.GetComponent<SpriteRenderer>().color = Color.black; }
+        else { player2shadow.GetComponent<SpriteRenderer>().color = Color.black; }
     }
 
     private BattleWolf GetPlayer()
@@ -107,6 +121,9 @@ public class BattleManager : MonoBehaviour
             
             if (CheckCombatEnd()) return;
         }
+        StartCoroutine(DelayExecution());
+
+        LightUp(_currentTurn);
         player.SelectSkill();
     }
 
@@ -127,6 +144,7 @@ public class BattleManager : MonoBehaviour
         player.RecordUsedSkill(player.selectedSkill);
         ui.displayAttack.Invoke(player.selectedSkill, _currentTurn);
         Debug.Log($"'{_currentTurn}' player finished turn.");
+        Dim(_currentTurn);
 
         player.selectedSkill = null;
 
@@ -135,7 +153,12 @@ public class BattleManager : MonoBehaviour
         SwitchTurn();
         TurnStart();
     }
-    
+
+    private IEnumerator DelayExecution()
+    {
+        yield return new WaitForSeconds(1f);
+    }
+
     private bool CheckCombatEnd()
     {
         if (player1.CurrentHP() <= 0 || player2.CurrentHP() <= 0)

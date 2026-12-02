@@ -160,7 +160,7 @@ public class CombatUI : MonoBehaviour
         playerHP.text = $"HP: {currentPlayerHP}/{maxPlayerHP}";
         float remHP = (float)currentPlayerHP / (float)maxPlayerHP;
         HPbar.transform.localScale = new Vector3(remHP, 1, 1);
-        HPbar.transform.localPosition = new Vector3(remHP - 1, 0, 0); 
+        HPbar.transform.localPosition = new Vector3((remHP - 1)/2f, 0, 0); 
         if (currentPlayerHP == 0) { animator.SetTrigger("lose"); }
     }
 

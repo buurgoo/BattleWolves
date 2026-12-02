@@ -4,6 +4,7 @@ public class PrepareStrike : LingeringSkill
 {
     public override int skillId { get { return 6; } }
     public override SkillType skillType { get { return SkillType.Conniving; } }
+    public override SkillCategory category { get { return SkillCategory.Buff; } }
 
     public override int totalTicks { get { return 0; } }
     public override bool lingersOnOponent { get { return false; } }

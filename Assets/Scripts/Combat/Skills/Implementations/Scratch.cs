@@ -4,6 +4,7 @@ public class Scratch : LingeringSkill
 {
     public override int skillId { get { return 1; } }
     public override SkillType skillType { get { return SkillType.Conniving; } }
+    public override SkillCategory category { get { return SkillCategory.Damage; } }
 
     public override int totalTicks { get { return 3; } }
     public override bool lingersOnOponent { get { return true; } }

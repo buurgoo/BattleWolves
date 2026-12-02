@@ -4,6 +4,7 @@ public class Rage : Skill
 {
     public override int skillId { get { return 3; } }
     public override SkillType skillType { get { return SkillType.Aggressive; } }
+    public override SkillCategory category { get { return SkillCategory.Buff; } }
 
     public static int atkBonus = 50;
     public static int defDebuff = 100;

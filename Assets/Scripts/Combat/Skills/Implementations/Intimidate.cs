@@ -4,6 +4,7 @@ public class Intimidate : Skill
 {
     public override int skillId { get { return 7; } }
     public override SkillType skillType { get { return SkillType.Intimidating; } }
+    public override SkillCategory category { get { return SkillCategory.Debuff; } }
 
     public static int atkDebuff = 25;
     public static int defDonus = 10;

@@ -4,6 +4,7 @@ public class GoForThroat : Skill
 {
     public override int skillId { get { return 8; } }
     public override SkillType skillType { get { return SkillType.Aggressive; } }
+    public override SkillCategory category { get { return SkillCategory.Damage; } }
 
     public static int damage = 250;
     public static int HPDebuff = 10;

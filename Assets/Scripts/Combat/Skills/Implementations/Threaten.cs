@@ -4,6 +4,7 @@ public class Threaten : Skill
 {
     public override int skillId { get { return 11; } }
     public override SkillType skillType { get { return SkillType.Aggressive; } }
+    public override SkillCategory category { get { return SkillCategory.Damage; } }
 
     public static int motionValue = 10;
 

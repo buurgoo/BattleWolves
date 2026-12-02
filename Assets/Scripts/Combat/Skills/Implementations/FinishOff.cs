@@ -4,6 +4,7 @@ public class FinishOff : Skill
 {
     public override int skillId { get { return 9; } }
     public override SkillType skillType { get { return SkillType.Conniving; } }
+    public override SkillCategory category { get { return SkillCategory.Damage; } }
 
     public static int baseDamage = 20;
     public static int bonusDamage = 10;

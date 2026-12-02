@@ -110,6 +110,7 @@ public class BattleManager : MonoBehaviour
         Debug.Log($"Waiting for '{_currentTurn}' player.");
 
         LingeringSkillsTick(player);
+        if (CheckCombatEnd()) return;
         ui.displayEffects.Invoke(player.lingeringSkills, _currentTurn);
 
         if (player.selectedSkill != null) 
@@ -121,11 +122,16 @@ public class BattleManager : MonoBehaviour
             
             if (CheckCombatEnd()) return;
         }
-        StartCoroutine(DelayExecution());
+        StartCoroutine(PlayOutSkill(player));
+    }
 
+    private IEnumerator PlayOutSkill(BattleWolf player)
+    {
+        yield return new WaitForSeconds(1f);
         LightUp(_currentTurn);
         player.SelectSkill();
     }
+
 
     public void PlayerSelectedSkill(BattleWolf player)
     {
@@ -154,11 +160,6 @@ public class BattleManager : MonoBehaviour
         TurnStart();
     }
 
-    private IEnumerator DelayExecution()
-    {
-        yield return new WaitForSeconds(1f);
-    }
-
     private bool CheckCombatEnd()
     {
         if (player1.CurrentHP() <= 0 || player2.CurrentHP() <= 0)
@@ -181,17 +182,23 @@ public class BattleManager : MonoBehaviour
                 WolfSessionData.BeatLevel(level);
             }
 
-            ui.ShowEndCombatPopup(
-                winnerName: player2Won ? "Player 2" : "Player 1",
-                remainingHP: player1.CurrentHP(),
-                maxHP: winner.MaxHP(),
-                xpReward: awardedXP,
-                moneyReward: awardedMoney
-            );
+            StartCoroutine(DelayPopUp(player2Won, player1.CurrentHP(), winner.MaxHP(), awardedXP, awardedMoney));
 
             return true;
         }
 
         return false;
+    }
+
+    private IEnumerator DelayPopUp(bool player2Won, int hp, int maxhp, int xp, int money)
+    {
+        yield return new WaitForSeconds(2.5f);
+        ui.ShowEndCombatPopup(
+            winnerName: player2Won ? "Player 2" : "Player 1",
+            remainingHP: hp,
+            maxHP: maxhp,
+            xpReward: xp,
+            moneyReward: money
+        );
     }
 }

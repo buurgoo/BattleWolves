@@ -16,6 +16,8 @@ public class CombatUI : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI player1HP;
     [SerializeField] private TextMeshProUGUI player2HP;
+    [SerializeField] private GameObject player1HPbar;
+    [SerializeField] private GameObject player2HPbar;
 
     [SerializeField] private TextMeshProUGUI player1Damage;
     private Stack<string> player1DamageStack = new Stack<string>();
@@ -73,6 +75,7 @@ public class CombatUI : MonoBehaviour
         }
         if (player2DamageStack.Count != 0 && !player2DamageDisplaying)
         {
+            Debug.Log("display p2 damage");
             player2DamageDisplaying = true;
             ShowDamage(true);
         }
@@ -82,10 +85,12 @@ public class CombatUI : MonoBehaviour
     {
         if (!player)
         {
+            player1obj.GetComponent<SpriteRenderer>().sprite = Resources.Load($"Wolves/Wolf_{wolfType}") as Sprite;
             player1animator.runtimeAnimatorController = Resources.Load($"Animations/BattleWolf{wolfType}") as RuntimeAnimatorController;
         }
         else
         {
+            player2obj.GetComponent<SpriteRenderer>().sprite = Resources.Load($"Wolves/Wolf_{wolfType}") as Sprite;
             player2animator.runtimeAnimatorController = Resources.Load($"Animations/BattleWolf{wolfType}") as RuntimeAnimatorController;
         }
     }
@@ -109,21 +114,20 @@ public class CombatUI : MonoBehaviour
         }
 
         string text = stack.Pop();
-        if (text[0] == '+') { animator.SetTrigger("heal"); }
-        else { animator.SetTrigger("take_damage"); }
+        //if (text[1] == '+') { animator.SetTrigger("heal"); }
+        //else { animator.SetTrigger("take_damage"); }
 
         playerDamage.text = text;
         playerDamage.CrossFadeAlpha(1f, 0f, false);
         playerDamage.CrossFadeAlpha(0f, 1f, false);
-        StartCoroutine(WaitForFade());
-
-        if (!player) { player1DamageDisplaying = false; }
-        else { player2DamageDisplaying = false; }
+        StartCoroutine(WaitForFade(player));
     }
 
-    private IEnumerator WaitForFade()
+    private IEnumerator WaitForFade(bool player)
     {
         yield return new WaitForSeconds(1f);
+        if (!player) { player1DamageDisplaying = false; }
+        else { player2DamageDisplaying = false; }
     }
 
     public void SetSkillButtonText(System.Type skillType1, System.Type skillType2, 
@@ -149,10 +153,14 @@ public class CombatUI : MonoBehaviour
     {
         TextMeshProUGUI playerHP;
         Animator animator;
-        if (!player) { playerHP = player1HP; animator = player1animator; }
-        else { playerHP = player2HP; animator = player2animator; }
+        GameObject HPbar;
+        if (!player) { playerHP = player1HP; animator = player1animator; HPbar = player1HPbar; }
+        else { playerHP = player2HP; animator = player2animator; HPbar = player2HPbar; }
 
         playerHP.text = $"HP: {currentPlayerHP}/{maxPlayerHP}";
+        float remHP = (float)currentPlayerHP / (float)maxPlayerHP;
+        HPbar.transform.localScale = new Vector3(remHP, 1, 1);
+        HPbar.transform.localPosition = new Vector3(remHP - 1, 0, 0); 
         if (currentPlayerHP == 0) { animator.SetTrigger("lose"); }
     }
 
@@ -165,12 +173,20 @@ public class CombatUI : MonoBehaviour
     private void DisplayAttack(Skill skill, bool player)
     {
         TextMeshProUGUI playerAttack;
-        Animator animator;
-        if (!player) { playerAttack = player1Attack; animator = player1animator; }
-        else { playerAttack = player2Attack; animator = player2animator; }
+        Animator animator1; Animator animator2;
+        if (!player) { playerAttack = player1Attack; animator1 = player1animator; animator2 = player2animator; }
+        else { playerAttack = player2Attack; animator1 = player2animator; animator2 = player1animator; }
 
-        animator.SetTrigger("attack");
-        playerAttack.text = SkillDescriptions.skillDescriptions[skill.skillId].name;
+        if (skill.category == SkillCategory.Damage)
+        {
+            animator1.SetTrigger("attack");
+            animator2.SetTrigger("take_damage");
+        }
+        else if (skill.category == SkillCategory.Heal)
+        {
+            animator1.SetTrigger("heal");
+        }
+            playerAttack.text = SkillDescriptions.skillDescriptions[skill.skillId].name;
         playerAttack.CrossFadeAlpha(1f, 0f, false);
         playerAttack.CrossFadeAlpha(0f, 1f, false);
     }

@@ -4,6 +4,7 @@ public class LickWounds : Skill
 {
     public override int skillId { get { return 5; } }
     public override SkillType skillType { get { return SkillType.Intimidating; } }
+    public override SkillCategory category { get { return SkillCategory.Heal; } }
 
     public static int heal = 10;
 

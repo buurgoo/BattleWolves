@@ -54,7 +54,7 @@ public class DreamBody : MonoBehaviour
     public void Buy(SkillLevel skill)
     {
         int price = GetPrice(skill);
-        if (WolfSessionData.Money < price) return;
+        if (WolfSessionData.Money < price || SkillsInventory.HasSkill(skill)) return;
 
         WolfSessionData.Money -= price;
         SkillsInventory.Add(skill);
@@ -72,9 +72,10 @@ public class DreamBody : MonoBehaviour
     {
         for (int i = 0; i < skillButtons.Length; i++)
         {
-            int price = GetPrice((SkillLevel)i);
+            SkillLevel skill = (SkillLevel)i;
+            int price = GetPrice(skill);
             if (showPrices) skillButtons[i].GetComponentInChildren<TMP_Text>().text += $"\n {price}";
-            skillButtons[i].interactable = WolfSessionData.Money >= price;
+            skillButtons[i].interactable = WolfSessionData.Money >= price && !SkillsInventory.HasSkill(skill);
         }
     }
 }

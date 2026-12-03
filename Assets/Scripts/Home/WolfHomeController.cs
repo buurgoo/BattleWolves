@@ -52,6 +52,7 @@ public class WolfHomeController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.constraints = RigidbodyConstraints2D.FreezePositionY | RigidbodyConstraints2D.FreezeRotation;
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
         
@@ -68,7 +69,9 @@ public class WolfHomeController : MonoBehaviour
     private void Start()
     {
         // sprite = GetComponent<SpriteRenderer>();
+        rb.position = new Vector2(spawnPosition.x, spawnPosition.y);
         transform.position = spawnPosition;
+        rb.linearVelocity = Vector2.zero;
         ChangeState(WolfState.Idle);
     }
 
@@ -221,6 +224,10 @@ public class WolfHomeController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        Vector2 groundPosition = rb.position;
+        groundPosition.y = spawnPosition.y;
+        rb.position = groundPosition;
         activeState?.FixedUpdateState();
     }
     private void OnEnable()

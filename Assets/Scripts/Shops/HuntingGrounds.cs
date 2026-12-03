@@ -67,6 +67,7 @@ public class HuntingGrounds : MonoBehaviour
 
         WolfSessionData.Money -= price;
         FridgeInventory.Add(food);
+        WolfSessionData.SaveAll();
         UpdateMoneyText();
         UpdateButtons();
         Debug.Log($"Bought: {food}. Money left: {WolfSessionData.Money}");

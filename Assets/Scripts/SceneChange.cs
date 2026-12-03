@@ -7,6 +7,7 @@ public class SceneChange : MonoBehaviour
 
     public virtual void ChangeScene()
     {
+        System.WolfSessionData.SaveAll();
         Debug.Log($"Home: Changing scene to: {nextScene}");
         SceneManager.LoadScene(nextScene);
     }

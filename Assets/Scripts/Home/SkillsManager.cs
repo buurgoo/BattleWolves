@@ -87,6 +87,7 @@ public class SkillsManager : MonoBehaviour
         }
 
         UpdateButtons();
+        WolfSessionData.SaveAll();
         Debug.Log($"Equip status changed: {skill}");
     }
 

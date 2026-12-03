@@ -9,6 +9,7 @@ public static class FridgeInventory
     {
         if (!items.ContainsKey(food)) items[food] = 0;
         items[food]++;
+        WolfSessionData.SaveAll();
     }
 
     public static int GetCount(HuntingGroundsItems food)
@@ -21,6 +22,7 @@ public static class FridgeInventory
         if (GetCount(food) <= 0) return false;
 
         items[food]--;
+        WolfSessionData.SaveAll();
         return true;
     }
 }

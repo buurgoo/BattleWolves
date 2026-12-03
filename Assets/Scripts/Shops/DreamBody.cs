@@ -58,6 +58,7 @@ public class DreamBody : MonoBehaviour
 
         WolfSessionData.Money -= price;
         SkillsInventory.Add(skill);
+        WolfSessionData.SaveAll();
         UpdateMoneyText();
         UpdateButtons();
         Debug.Log($"Bought: {skill}. Money left: {WolfSessionData.Money}");

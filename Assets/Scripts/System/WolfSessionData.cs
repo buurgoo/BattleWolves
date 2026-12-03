@@ -24,14 +24,14 @@ namespace System
         public static float hungry = 0f;
         public static float stinky = 0f;
         public static float bloodthirst = 0f;
-        public static float currenthp = 1000000f;
 
-        public static void SaveNeeds(float currentSleepy, float currentHungry, float currentStinky, float currentBloodthirst)
+        public static void SaveNeeds(float currentSleepy, float currentHungry, float currentStinky, float currentBloodthirst, float currentHP)
         {
             sleepy = Mathf.Clamp(currentSleepy, 0f, 100f);
             hungry = Mathf.Clamp(currentHungry, 0f, 100f);
             stinky = Mathf.Clamp(currentStinky, 0f, 100f);
             bloodthirst = Mathf.Clamp(currentBloodthirst, 0f, 100f);
+            hp = Mathf.Clamp(currentHP, 0f, 100f);
         }
         
         public static void AddRewards(int xpGain, int moneyGain)
@@ -57,10 +57,9 @@ namespace System
         {
             return PlayerStats.GetHomeStats(
                 skill1, skill2, skill3, skill4,
-                level, sleepy, hungry, stinky, bloodthirst, currenthp
+                level, sleepy, hungry, stinky, bloodthirst, hp
             );
         }
-        
         
         public static void SaveHP(float currentHPPercent)
         {

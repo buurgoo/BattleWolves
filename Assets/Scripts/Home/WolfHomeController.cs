@@ -5,9 +5,9 @@ using UnityEngine.InputSystem;
 public class WolfHomeController : MonoBehaviour
 {
     [SerializeField] private WolfState currentState = WolfState.Idle;
-    [SerializeField] private Vector3 spawnPosition = new Vector3(-5f, -2.595012f, 0f);
-    [SerializeField] private float furthestLeftPos = -5f;
-    [SerializeField] private float furthestRightPos = 6f;
+    [SerializeField] private Vector3 spawnPosition;
+    [SerializeField] private float furthestLeftPos;
+    [SerializeField] private float furthestRightPos;
 
     private BaseWolfState activeState;
 
@@ -59,6 +59,7 @@ public class WolfHomeController : MonoBehaviour
         hungry = WolfSessionData.hungry;
         stinky = WolfSessionData.stinky;
         bloodthirst = WolfSessionData.bloodthirst;
+        hp = WolfSessionData.hp;
 
         cam = Camera.main;
         targetPos = spawnPosition.x;
@@ -162,7 +163,7 @@ public class WolfHomeController : MonoBehaviour
             stinky = Mathf.Min(stinky + 5f, 100f);
             bloodthirst = Mathf.Min(bloodthirst + 5f, 100f);
             
-            WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst);
+            WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst, hp);
             
             //add check for max hp
             System.WolfSessionData.SaveHP(HP);
@@ -172,19 +173,19 @@ public class WolfHomeController : MonoBehaviour
     public void ReduceHunger(float amount)
     {
         hungry = Mathf.Max(hungry - amount, 0f);
-        WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst);
+        WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst, hp);
     }
 
         public void ReduceSleepy(float amount)
     {
         sleepy = Mathf.Max(sleepy - amount, 0f);
-        WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst);
+        WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst, hp);
     }
 
     public void ReduceStinky(float amount)
     {
         stinky = Mathf.Max(stinky - amount, 0f);
-        WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst);
+        WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst, hp);
     }
 
     public void Healing(float amount)
@@ -236,6 +237,6 @@ public class WolfHomeController : MonoBehaviour
 
     private void OnDestroy()
     {
-        WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst);
+        WolfSessionData.SaveNeeds(sleepy, hungry, stinky, bloodthirst, hp);
     }
 }

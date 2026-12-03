@@ -8686,9 +8686,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WolfController
   currentState: 0
-  spawnPosition: {x: 6, y: -2.595012, z: 0}
-  furthestLeftPos: -5
-  furthestRightPos: 6
+  spawnPosition: {x: -6, y: -2.59, z: 0}
+  furthestLeftPos: -8
+  furthestRightPos: 8
   moveToPositionAction:
     m_Name: Move To Position
     m_Type: 0
@@ -8872,7 +8872,7 @@ Transform:
   m_GameObject: {fileID: 1538682089}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7, y: -2.89, z: 0}
+  m_LocalPosition: {x: 8.1, y: -2.59, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

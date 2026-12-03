@@ -188,6 +188,7 @@ public class BattleManager : MonoBehaviour
                 System.WolfSessionData.AddRewards(awardedXP, awardedMoney);
                 WolfSessionData.BeatLevel(level);
             }
+            WolfSessionData.SaveHPFromBattle(player1.CurrentHP(), player1.MaxHP());
 
             StartCoroutine(DelayPopUp(player2Won, player1.CurrentHP(), winner.MaxHP(), awardedXP, awardedMoney));
 

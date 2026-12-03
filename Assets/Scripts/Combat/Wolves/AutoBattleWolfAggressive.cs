@@ -13,7 +13,7 @@ public class AutoBattleWolfAggressive : AutoBattleWolf
     {
         if (firstTurn)
         {
-            selectedSkill = new Intimidate();
+            selectedSkill = new Rage();
             firstTurn = false;
         }
         else if (RemainingHP() < 0.5f)
@@ -26,7 +26,7 @@ public class AutoBattleWolfAggressive : AutoBattleWolf
         }
         else
         {
-            selectedSkill = new Rage();
+            selectedSkill = new Intimidate();
         }
 
         base.SelectSkill();

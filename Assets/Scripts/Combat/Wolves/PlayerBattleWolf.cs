@@ -39,7 +39,7 @@ public class PlayerBattleWolf : BattleWolfUI
         if (playerStats.sleep < 0.5f) { _obtainedAtk -= 0.3f; _obtainedDef -= 0.3f; }
         if (playerStats.hunger > 0.75f) { _obtainedAtk -= 0.5f; _obtainedHP -= 0.1f; }
         else if (playerStats.hunger > 0.5f) { _obtainedAtk += 0.1f; _obtainedHP -= 0.1f; }
-        if (playerStats.cleanliness < 0.5f) { _obtainedDef += 0.2f; _obtainedHP -= 0.4f; }
+        if (playerStats.cleanliness < 0.5f) { _obtainedDef += 0.2f; _obtainedHP -= 0.3f; }
         if (playerStats.bloodthirst > 0.5f) { _obtainedAtk += 0.5f; _obtainedDef -= 0.5f; }
     }
 

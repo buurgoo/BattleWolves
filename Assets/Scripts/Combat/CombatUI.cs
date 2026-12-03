@@ -75,7 +75,6 @@ public class CombatUI : MonoBehaviour
         }
         if (player2DamageStack.Count != 0 && !player2DamageDisplaying)
         {
-            Debug.Log("display p2 damage");
             player2DamageDisplaying = true;
             ShowDamage(true);
         }

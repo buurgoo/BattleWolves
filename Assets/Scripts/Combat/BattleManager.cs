@@ -19,7 +19,6 @@ public class BattleManager : MonoBehaviour
     private int winMoneyReward;
 
     private bool _currentTurn = false;
-    private bool _isCombatOver = false;
 
     public void Start()
     {   
@@ -104,15 +103,15 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator DelayTick(BattleWolf player, int i)
     {
-        yield return new WaitForSeconds(1f);
         player.lingeringSkills[i].Tick(player);
+        yield return new WaitForSeconds(1f);
         ui.displayHP.Invoke(player.CurrentHP(), player.MaxHP(), _currentTurn);
     }
 
     private void TurnStart()
     {
-        if (_isCombatOver) return;
-        
+        if (CheckCombatEnd()) return;
+
         BattleWolf player = GetPlayer();
         Debug.Log($"Waiting for '{_currentTurn}' player.");
 
@@ -142,8 +141,8 @@ public class BattleManager : MonoBehaviour
 
     public void PlayerSelectedSkill(BattleWolf player)
     {
-        if (_isCombatOver) return;
-        
+        if (CheckCombatEnd()) return;
+
         if (player == GetPlayer())
         {
             TurnContinue();
@@ -171,7 +170,6 @@ public class BattleManager : MonoBehaviour
     {
         if (player1.CurrentHP() <= 0 || player2.CurrentHP() <= 0)
         {
-            _isCombatOver = true;
             bool player2Won = player1.CurrentHP() <= 0;
             if (player2Won) { Dim(false); }
             else { Dim(true); }
@@ -182,7 +180,7 @@ public class BattleManager : MonoBehaviour
 
             if (!player2Won)
             {
-                if (!WolfSessionData.beatLevels[level]) { awardedXP = winXPReward; }
+                if (!WolfSessionData.beatLevels[level - 1]) { awardedXP = winXPReward; }
                 else { awardedMoney += level * 3; }
                 awardedMoney += winMoneyReward;
                 System.WolfSessionData.AddRewards(awardedXP, awardedMoney);

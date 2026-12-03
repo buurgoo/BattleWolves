@@ -9,8 +9,8 @@ public class Scratch : LingeringSkill
     public override int totalTicks { get { return 3; } }
     public override bool lingersOnOponent { get { return true; } }
 
-    public static int damage = 25;
-    public static int bleedDamage = 25;
+    public static int damage = 5;
+    public static int bleedDamage = 5;
 
     public override void CastEffect(BattleWolf caster, BattleWolf oponent)
     {

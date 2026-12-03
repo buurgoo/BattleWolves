@@ -21,7 +21,6 @@ public class LevelSelectMenu : MonoBehaviour
     private void Start()
     {
         basePos = transform.parent.transform.position.y;
-        Debug.Log(basePos);
     }
 
     private void OnEnable()

@@ -7,8 +7,8 @@ public class Bite : Skill
     public override SkillCategory category { get { return SkillCategory.Damage; } }
 
     public static int HPThreshold = 50;
-    public static int lowHPMotionValue = 150;
-    public static int highHPMotionValue = 100;
+    public static int lowHPMotionValue = 10;
+    public static int highHPMotionValue = 25;
 
     public override void Cast(BattleWolf caster, BattleWolf oponent)
     {

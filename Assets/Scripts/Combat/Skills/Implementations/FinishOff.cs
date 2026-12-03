@@ -6,8 +6,8 @@ public class FinishOff : Skill
     public override SkillType skillType { get { return SkillType.Conniving; } }
     public override SkillCategory category { get { return SkillCategory.Damage; } }
 
-    public static int baseDamage = 20;
-    public static int bonusDamage = 10;
+    public static int baseDamage = 5;
+    public static int bonusDamage = 5;
     public static int HPThreshold = 10;
 
     public override void Cast(BattleWolf caster, BattleWolf oponent)

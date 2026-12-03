@@ -19,7 +19,8 @@ public class LevelSelectButton : MonoBehaviour
         Button button = GetComponent<Button>();
         button.onClick.AddListener(OnClick);
 
-        
+
+        //GetComponent<Image>().sprite = previousLevel;
         if (WolfSessionData.beatLevels[level - 1])
         {
             GetComponent<Image>().sprite = previousLevel;

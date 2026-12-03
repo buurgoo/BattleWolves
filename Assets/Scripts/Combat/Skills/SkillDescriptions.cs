@@ -27,7 +27,7 @@ public static class SkillDescriptions
             8, 
             new SkillDescription(
             "Go for the Throat",
-            $"Deal {GoForThroat.damage}% of Atk as damage. Has a 10% chance to miss. If Def < 50% of Atk, has a 10% chance to decrease oponent Max HP by {GoForThroat.HPDebuff}% for the rest of the fight."
+            $"Deal {GoForThroat.damage}% of Atk as damage. Has a 10% chance to miss. If Def < 50% of Atk, has a 30% chance to decrease oponent Max HP by {GoForThroat.HPDebuff}% for the rest of the fight."
             ) },
 
         // Intimidating skills

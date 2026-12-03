@@ -112,29 +112,27 @@ public class FeedingManager : MonoBehaviour
 
     public void OnMedicine10ButtonClicked()
     {
-        if (!FridgeInventory.Remove(HuntingGroundsItems.Tea)) return;
-        Debug.Log("Healing: Medicine x10 button clicked");
-        wolf.Healing(10f);
-        CloseMenu();
-        wolf.animator.SetTrigger("isEating"); 
+        UseMedicine(HuntingGroundsItems.Medicine_10, 10f);
     }
 
     public void OnMedicine20ButtonClicked()
     {
-        if (!FridgeInventory.Remove(HuntingGroundsItems.Tea)) return;
-        Debug.Log("Healing: Medicine x20 button clicked");
-        wolf.Healing(20f);
-        CloseMenu();
-        wolf.animator.SetTrigger("isEating"); 
+        UseMedicine(HuntingGroundsItems.Medicine_20, 20f);
     }
 
     public void OnMedicine30ButtonClicked()
     {
-        if (!FridgeInventory.Remove(HuntingGroundsItems.Tea)) return;
-        Debug.Log("Healing: Medicine x30 button clicked");
-        wolf.Healing(30f);
+        UseMedicine(HuntingGroundsItems.Medicine_30, 30f);
+    }
+
+    private void UseMedicine(HuntingGroundsItems medicine, float healingAmount)
+    {
+        if (wolf.HP >= 100f) return;
+        if (!FridgeInventory.Remove(medicine)) return;
+
+        wolf.Healing(healingAmount);
+        UpdateButtons();
         CloseMenu();
-        wolf.animator.SetTrigger("isEating"); 
     }
 
     public void OnCloseButtonClicked()

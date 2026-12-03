@@ -2,16 +2,20 @@ using System.Collections.Generic;
 
 public static class SkillsInventory
 {
-    private static readonly Dictionary<SkillLevel, int> items = new();
+    private static readonly HashSet<SkillLevel> items = new();
 
     public static void Add(SkillLevel skill)
     {
-        if (!items.ContainsKey(skill)) items[skill] = 0;
-        items[skill]++;
+        items.Add(skill);
     }
 
     public static int GetSkillLevel(SkillLevel skill)
     {
-        return items.GetValueOrDefault(skill, 0);
+        return items.Contains(skill) ? 1 : 0;
+    }
+
+    public static bool HasSkill(SkillLevel skill)
+    {
+        return items.Contains(skill);
     }
 }

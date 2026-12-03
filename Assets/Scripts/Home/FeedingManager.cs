@@ -1,4 +1,5 @@
 using System;
+using UnityEngine.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,6 +8,7 @@ public class FeedingManager : MonoBehaviour
 {
     [SerializeField] private WolfHomeController wolf;
     [SerializeField] private GameObject feedingMenu;
+    [SerializeField] private Button[] foodButtons;
 
     public void OnRabbitButtonClicked()
     {
@@ -145,6 +147,13 @@ public class FeedingManager : MonoBehaviour
     {
         Debug.Log("Feeding menu opened");
         feedingMenu.SetActive(true);
+        UpdateButtons();
+    }
+
+    private void UpdateButtons()
+    {
+        for (int i = 0; i < foodButtons.Length; i++)
+            foodButtons[i].interactable = FridgeInventory.GetCount((HuntingGroundsItems)i) > 0;
     }
 
     public void CloseMenu()

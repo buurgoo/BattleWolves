@@ -291,8 +291,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2.47, y: -0.22}
-  m_SizeDelta: {x: 2.3, y: 5}
+  m_AnchoredPosition: {x: 1.5212, y: -3.9913}
+  m_SizeDelta: {x: 3.0424, y: 1.0026}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &70986966
 MonoBehaviour:
@@ -1603,8 +1603,8 @@ Transform:
   m_GameObject: {fileID: 393645383}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 17, y: 9, z: 1}
+  m_LocalPosition: {x: 0, y: 0.11, z: 0}
+  m_LocalScale: {x: 13.058532, y: 8.050696, z: 0.99116}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1781,6 +1781,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WolfController
   currentState: 0
   spawnPosition: {x: -5, y: -2.595012, z: 0}
+  furthestLeftPos: -5
+  furthestRightPos: 6
   moveToPositionAction:
     m_Name: Move To Position
     m_Type: 0
@@ -1817,14 +1819,12 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
-  level: 1
-  currentXP: 0
-  requiredXP: 340125
   hp: 100
   sleepy: 0
   hungry: 0
   stinky: 0
   bloodthirst: 0
+  feedingManager: {fileID: 0}
 --- !u!61 &434914702
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1863,7 +1863,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.4, y: 1.2}
+    oldSize: {x: 3.2, y: 2.3333333}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1947,7 +1947,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5463189583543264802, guid: 9df5566707cf446029bc4996108c674a, type: 3}
+  m_Sprite: {fileID: -2886789852533199537, guid: 3972bc08a105cf5408c46551a0f4af6e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1967,7 +1967,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5, y: -2.59, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2126,7 +2126,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000005293336, y: 0.000000057662938, z: 3.052293e-15, w: 1}
-  m_LocalPosition: {x: 0.2201951, y: -0.500001, z: -10}
+  m_LocalPosition: {x: 0.2201951, y: 0.08464897, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3080,7 +3080,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -557185414492787049, guid: 6fcc338cfb55841978e07367d7c6bc95, type: 3}
+  m_Sprite: {fileID: 38100780038281169, guid: 4bbb7852f5fd82048ad6bbce994b568b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3931,8 +3931,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -8.16, y: -1.32}
-  m_SizeDelta: {x: 2, y: 6}
+  m_AnchoredPosition: {x: -5.06, y: -2.89}
+  m_SizeDelta: {x: 1.4552, y: 2.3562}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1210400730
 MonoBehaviour:
@@ -3946,7 +3946,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33eb76aec62434bcda8126dfcdb46e16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChange
-  nextScene: Bedroom
+  nextScene: Kitchen
 --- !u!114 &1210400731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4069,7 +4069,7 @@ Transform:
   m_GameObject: {fileID: 1221695300}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.69, y: 0.04, z: 0}
+  m_LocalPosition: {x: 6.23, y: 0.04, z: 0}
   m_LocalScale: {x: 2, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4803,7 +4803,7 @@ Transform:
   m_GameObject: {fileID: 1748796201}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 17.8, y: -3.9, z: 0}
+  m_LocalPosition: {x: 17.97, y: -3.18, z: 0}
   m_LocalScale: {x: 80, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using System;
 using TMPro;
 
@@ -19,10 +20,12 @@ public enum SkillLevel
 public class DreamBody : MonoBehaviour
 {
     [SerializeField] private TMP_Text moneyText;
+    [SerializeField] private Button[] skillButtons;
 
     private void Start()
     {
         UpdateMoneyText();
+        UpdateButtons(true);
     }
 
     private void UpdateMoneyText()
@@ -51,16 +54,28 @@ public class DreamBody : MonoBehaviour
     public void Buy(SkillLevel skill)
     {
         int price = GetPrice(skill);
-        if (WolfSessionData.Money < price) return;
+        if (WolfSessionData.Money < price || SkillsInventory.HasSkill(skill)) return;
 
         WolfSessionData.Money -= price;
         SkillsInventory.Add(skill);
         UpdateMoneyText();
+        UpdateButtons();
         Debug.Log($"Bought: {skill}. Money left: {WolfSessionData.Money}");
     }
 
     public void BuyItem(int itemIndex)
     {
         Buy((SkillLevel)itemIndex);
+    }
+
+    private void UpdateButtons(bool showPrices = false)
+    {
+        for (int i = 0; i < skillButtons.Length; i++)
+        {
+            SkillLevel skill = (SkillLevel)i;
+            int price = GetPrice(skill);
+            if (showPrices) skillButtons[i].GetComponentInChildren<TMP_Text>().text += $"\n {price}";
+            skillButtons[i].interactable = WolfSessionData.Money >= price && !SkillsInventory.HasSkill(skill);
+        }
     }
 }

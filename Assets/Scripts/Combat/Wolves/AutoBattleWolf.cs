@@ -1,12 +1,16 @@
 using System;
+using System.Collections;
+using UnityEngine;
 
 public abstract class AutoBattleWolf : BattleWolfUI
 {
+    public int level = WolfSessionData.level;
+
     public override PlayerStats playerStats
     {
         get
         {
-            return new PlayerStats(WolfSessionData.level);
+            return new PlayerStats(level);
         }
     }
 
@@ -15,5 +19,16 @@ public abstract class AutoBattleWolf : BattleWolfUI
         _baseAtk = LevelScalings.levelScalings[playerStats.level].Atk;
         _baseDef = LevelScalings.levelScalings[playerStats.level].Def;
         _baseHP = LevelScalings.levelScalings[playerStats.level].HP;
+    }
+
+    public override void SelectSkill()
+    {
+        StartCoroutine(DelayTurn());
+    }
+
+    private IEnumerator DelayTurn()
+    {
+        yield return new WaitForSeconds(1f);
+        battleManager.PlayerSelectedSkill(this);
     }
 }

@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Home/Kitchen.unity
     guid: d147dcd1f1793430c83260daa66cabaa
   - enabled: 1
-    path: Assets/Scenes/Home/Bedroom.unity
+    path: Assets/Scenes/Home/Bedroom_old.unity
     guid: 5c7b39e58b93e434c97cb1209df211ae
   - enabled: 1
     path: Assets/Scenes/Home/Bath.unity

@@ -4,6 +4,7 @@ public class Trip : Skill
 {
     public override int skillId { get { return 12; } }
     public override SkillType skillType { get { return SkillType.Conniving; } }
+    public override SkillCategory category { get { return SkillCategory.Damage; } }
 
     public static int motionValue = 10;
 

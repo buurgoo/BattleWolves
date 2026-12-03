@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public abstract class BattleWolf : MonoBehaviour
 {
-    [SerializeField] protected BattleManager battleManager;
+    [SerializeField] public BattleManager battleManager;
     
     public List<string> usedSkills = new List<string>();
 
@@ -70,16 +70,16 @@ public abstract class BattleWolf : MonoBehaviour
         switch (type)
         {
             case SkillType.Aggressive: 
-                _obtainedAtk += 0.5f; 
-                _obtainedHP -= 0.5f;
+                _obtainedAtk += 0.2f; 
+                _obtainedHP -= 0.2f;
                 break;
             case SkillType.Intimidating:
-                _obtainedHP += 0.5f;
-                _obtainedDef -= 0.5f;
+                _obtainedHP += 0.2f;
+                _obtainedDef -= 0.2f;
                 break;
             case SkillType.Conniving:
-                _obtainedDef += 0.5f;
-                _obtainedAtk -= 0.5f;
+                _obtainedDef += 0.2f;
+                _obtainedAtk -= 0.2f;
                 break;
             default: break;
         }
@@ -90,7 +90,7 @@ public abstract class BattleWolf : MonoBehaviour
 
         _maxHP = _baselineHP;
         _currentHP = (int)((float)_maxHP * (float)playerStats.startRemainingHP);
-        Debug.Log($"start hp: {playerStats.startRemainingHP}");
+        //Debug.Log($"Start hp: {_maxHP}");
     }
 
     public virtual void OnAwake() { }
@@ -166,13 +166,19 @@ public abstract class BattleWolf : MonoBehaviour
     {
         return (int)(_maxHP * motionValue);
     }
+    public int CalculateCurrentHPSkillDamage(float motionValue)
+    {
+        //Debug.Log($"{_currentHP * motionValue}");
+        return (int)(_currentHP * motionValue);
+    }
 
     public virtual int TakeSkillDamage(int attackDamage)
     {
         float defMultiplier = _baselineDef * (1 + _bonusDef);
-        int damage = (int)(attackDamage * (1 - defMultiplier / (defMultiplier + 10)));
+        int damage = (int)(attackDamage * (1 - defMultiplier / (defMultiplier + 100))) + 1;
+        damage = Math.Max(0, damage);
         _currentHP -= damage;
-        //Debug.Log($"Wolf HP: {_currentHP}/{_maxHP}");
+        //Debug.Log($"Def: {defMultiplier}, dmg: {attackDamage}, actual: {damage}");
 
         if (_currentHP <= 0)
         {
@@ -185,7 +191,8 @@ public abstract class BattleWolf : MonoBehaviour
 
     public virtual int TakeDirectDamage(int attackDamage)
     {
-        int damage = (int)((float)(attackDamage * playerStats.level) / 10f);
+        int damage = (int)((float)(attackDamage * playerStats.level) / 10f) + 1;
+        damage = Math.Max(0, damage);
         _currentHP -= damage;
         //Debug.Log($"Wolf HP: {_currentHP}/{_maxHP}");
 

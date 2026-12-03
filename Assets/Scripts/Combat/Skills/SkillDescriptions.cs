@@ -27,7 +27,7 @@ public static class SkillDescriptions
             8, 
             new SkillDescription(
             "Go for the Throat",
-            $"Deal {GoForThroat.damage}% of Atk as damage. Has a 10% chance to miss. If Def < 50% of Atk, has a 10% chance to decrease oponent Max HP by {GoForThroat.HPDebuff}% for the rest of the fight."
+            $"Deal {GoForThroat.damage}% of Atk as damage. Has a 10% chance to miss. If Def < 50% of Atk, has a 30% chance to decrease oponent Max HP by {GoForThroat.HPDebuff}% for the rest of the fight."
             ) },
 
         // Intimidating skills
@@ -95,6 +95,60 @@ public static class SkillDescriptions
             "Strike",
             $"Deal {Strike.damage} direct damage."
             ) }
+    };
+}
+
+public static class SkillTypes
+{
+    public static Dictionary<int, System.Type> skillTypes = new Dictionary<int, System.Type>()
+    {
+        // Aggressive skills
+        {
+            11,
+            typeof(Threaten) },
+        {
+            2,
+            typeof(Bite) },
+        {
+            3,
+            typeof(Rage) },
+        {
+            8,
+            typeof(GoForThroat) },
+
+        // Intimidating skills
+        {
+            13,
+            typeof(Tackle) },
+        {
+            4,
+            typeof(BodySlam) },
+        {
+            5,
+            typeof(LickWounds) },
+        {
+            7,
+            typeof(Intimidate) },
+
+        // Conniving skills
+        {
+            12,
+            typeof(Trip) },
+        {
+            0,
+            typeof(Wait) },
+        {
+            1,
+            typeof(Scratch) },
+        {
+            6,
+            typeof(PrepareStrike) },
+        {
+            9,
+            typeof(FinishOff) },
+        {
+            10,
+            typeof(Strike) },
     };
 }
 

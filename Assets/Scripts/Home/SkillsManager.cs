@@ -1,10 +1,12 @@
 using System;
+using UnityEngine.UI;
 using UnityEngine;
 
 public class SkillsManager : MonoBehaviour
 {
     [SerializeField] private WolfHomeController wolf;
     [SerializeField] private GameObject skillMenu;
+    [SerializeField] private Button[] skillButtons;
 
     public void OnEquipBiteButtonClicked()
     {
@@ -93,6 +95,13 @@ public class SkillsManager : MonoBehaviour
     {
         Debug.Log("Skill menu opened");
         skillMenu.SetActive(true);
+        UpdateButtons();
+    }
+
+    private void UpdateButtons()
+    {
+        for (int i = 0; i < skillButtons.Length; i++)
+            skillButtons[i].interactable = SkillsInventory.HasSkill((SkillLevel)i);
     }
 
     public void CloseMenu()

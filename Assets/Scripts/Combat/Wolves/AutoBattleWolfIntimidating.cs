@@ -30,6 +30,6 @@ public class AutoBattleWolfIntimidating : AutoBattleWolf
             else { selectedSkill = new Intimidate(); }
         }
 
-        battleManager.PlayerSelectedSkill(this);
+        base.SelectSkill();
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -8,11 +9,22 @@ using UnityEngine.UI;
 
 public class CombatUI : MonoBehaviour
 {
+    [SerializeField] private GameObject player1obj;
+    [SerializeField] private GameObject player2obj;
+    private Animator player1animator;
+    private Animator player2animator;
+
     [SerializeField] private TextMeshProUGUI player1HP;
     [SerializeField] private TextMeshProUGUI player2HP;
+    [SerializeField] private GameObject player1HPbar;
+    [SerializeField] private GameObject player2HPbar;
 
     [SerializeField] private TextMeshProUGUI player1Damage;
+    private Stack<string> player1DamageStack = new Stack<string>();
+    private bool player1DamageDisplaying = false;
     [SerializeField] private TextMeshProUGUI player2Damage;
+    private Stack<string> player2DamageStack = new Stack<string>();
+    private bool player2DamageDisplaying = false;
 
     [SerializeField] private TextMeshProUGUI player1Attack;
     [SerializeField] private TextMeshProUGUI player2Attack;
@@ -49,6 +61,72 @@ public class CombatUI : MonoBehaviour
 
         backToHomeButton.onClick.AddListener(ReturnToHome);
         endCombatPopup.SetActive(false);
+
+        player1animator = player1obj.GetComponent<Animator>();
+        player2animator = player2obj.GetComponent<Animator>();
+    }
+
+    public void Update()
+    {
+        if (player1DamageStack.Count != 0 && !player1DamageDisplaying)
+        {
+            player1DamageDisplaying = true;
+            ShowDamage(false);
+        }
+        if (player2DamageStack.Count != 0 && !player2DamageDisplaying)
+        {
+            player2DamageDisplaying = true;
+            ShowDamage(true);
+        }
+    }
+
+    public void SetAnimator(bool player, string wolfType)
+    {
+        if (!player)
+        {
+            player1obj.GetComponent<SpriteRenderer>().sprite = Resources.Load($"Wolves/Wolf_{wolfType}") as Sprite;
+            player1animator.runtimeAnimatorController = Resources.Load($"Animations/BattleWolf{wolfType}") as RuntimeAnimatorController;
+        }
+        else
+        {
+            player2obj.GetComponent<SpriteRenderer>().sprite = Resources.Load($"Wolves/Wolf_{wolfType}") as Sprite;
+            player2animator.runtimeAnimatorController = Resources.Load($"Animations/BattleWolf{wolfType}") as RuntimeAnimatorController;
+        }
+    }
+
+    private void ShowDamage(bool player)
+    {
+        TextMeshProUGUI playerDamage;
+        Stack<string> stack;
+        Animator animator;
+        if (!player) 
+        { 
+            playerDamage = player1Damage; 
+            stack = player1DamageStack;
+            animator = player1animator;
+        }
+        else 
+        { 
+            playerDamage = player2Damage; 
+            stack = player2DamageStack;
+            animator = player2animator;
+        }
+
+        string text = stack.Pop();
+        //if (text[1] == '+') { animator.SetTrigger("heal"); }
+        //else { animator.SetTrigger("take_damage"); }
+
+        playerDamage.text = text;
+        playerDamage.CrossFadeAlpha(1f, 0f, false);
+        playerDamage.CrossFadeAlpha(0f, 1f, false);
+        StartCoroutine(WaitForFade(player));
+    }
+
+    private IEnumerator WaitForFade(bool player)
+    {
+        yield return new WaitForSeconds(1f);
+        if (!player) { player1DamageDisplaying = false; }
+        else { player2DamageDisplaying = false; }
     }
 
     public void SetSkillButtonText(System.Type skillType1, System.Type skillType2, 
@@ -73,28 +151,43 @@ public class CombatUI : MonoBehaviour
     private void DisplayHP(int currentPlayerHP, int maxPlayerHP, bool player)
     {
         TextMeshProUGUI playerHP;
-        if (!player) { playerHP = player1HP; }
-        else { playerHP = player2HP; }
+        Animator animator;
+        GameObject HPbar;
+        if (!player) { playerHP = player1HP; animator = player1animator; HPbar = player1HPbar; }
+        else { playerHP = player2HP; animator = player2animator; HPbar = player2HPbar; }
 
         playerHP.text = $"HP: {currentPlayerHP}/{maxPlayerHP}";
+        float remHP = (float)currentPlayerHP / (float)maxPlayerHP;
+        HPbar.transform.localScale = new Vector3(remHP, 1, 1);
+        HPbar.transform.localPosition = new Vector3((remHP - 1)/2f, 0, 0); 
+        if (currentPlayerHP == 0) { animator.SetTrigger("lose"); }
     }
 
     private void DisplayDamage(int damage, bool player, bool negative)
     {
-        TextMeshProUGUI playerDamage;
-        if (!player) { playerDamage = player1Damage; }
-        else { playerDamage = player2Damage; }
-
-        playerDamage.text += negative ? $" -{damage}" : $" +{damage}";
+        if (!player) { player1DamageStack.Push(negative ? $" -{damage}" : $" +{damage}"); }
+        else { player2DamageStack.Push(negative ? $" -{damage}" : $" +{damage}"); }
     }
 
     private void DisplayAttack(Skill skill, bool player)
     {
         TextMeshProUGUI playerAttack;
-        if (!player) { playerAttack = player1Attack; }
-        else { playerAttack = player2Attack; }
+        Animator animator1; Animator animator2;
+        if (!player) { playerAttack = player1Attack; animator1 = player1animator; animator2 = player2animator; }
+        else { playerAttack = player2Attack; animator1 = player2animator; animator2 = player1animator; }
 
-        playerAttack.text = SkillDescriptions.skillDescriptions[skill.skillId].name;
+        if (skill.category == SkillCategory.Damage)
+        {
+            animator1.SetTrigger("attack");
+            animator2.SetTrigger("take_damage");
+        }
+        else if (skill.category == SkillCategory.Heal)
+        {
+            animator1.SetTrigger("heal");
+        }
+            playerAttack.text = SkillDescriptions.skillDescriptions[skill.skillId].name;
+        playerAttack.CrossFadeAlpha(1f, 0f, false);
+        playerAttack.CrossFadeAlpha(0f, 1f, false);
     }
 
     private void DisplayEffects(LingeringSkill[] skills, bool player)
@@ -109,7 +202,7 @@ public class CombatUI : MonoBehaviour
             if (skill != null && skill.isActive)
             {
                 text += SkillDescriptions.skillDescriptions[skill.skillId].effect_name;
-                text += $" {skill.remainingTicks}/{skill.totalTicks} | ";
+                text += $" {skill.remainingTicks}/{skill.totalTicks} \n";
             }
         }
         playerEffects.text = text;

@@ -26,6 +26,6 @@ public class AutoBattleWolfConniving : AutoBattleWolf
             else { selectedSkill = new Bite(); }
         }
 
-        battleManager.PlayerSelectedSkill(this);
+        base.SelectSkill();
     }
 }

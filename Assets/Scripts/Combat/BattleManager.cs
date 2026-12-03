@@ -95,11 +95,18 @@ public class BattleManager : MonoBehaviour
             {
                 if (player.lingeringSkills[i].isActive)
                 {
-                    player.lingeringSkills[i].Tick(player);
+                    StartCoroutine(DelayTick(player, i));
                 }
                 else { player.lingeringSkills[i] = null; }
             }
         }
+    }
+
+    private IEnumerator DelayTick(BattleWolf player, int i)
+    {
+        yield return new WaitForSeconds(1f);
+        player.lingeringSkills[i].Tick(player);
+        ui.displayHP.Invoke(player.CurrentHP(), player.MaxHP(), _currentTurn);
     }
 
     private void TurnStart()

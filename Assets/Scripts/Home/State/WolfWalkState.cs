@@ -14,6 +14,12 @@ public class WolfWalkState : BaseWolfState
     public override void FixedUpdateState()
     {
         float move = wolf.GetMove();
+
+        Vector3 scale = wolf.transform.localScale;
+        if (move > 0) scale.x = Mathf.Abs(scale.x);
+        else if (move < 0) scale.x = -Mathf.Abs(scale.x);
+        wolf.transform.localScale = scale;
+
         wolf.rb.linearVelocity = new Vector2(move * speed, 0f);    
     }
 

@@ -8687,8 +8687,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WolfController
   currentState: 0
   spawnPosition: {x: 6, y: -2.595012, z: 0}
-  furthestLeftPos: -5
-  furthestRightPos: 6
+  furthestLeftPos: -7.5
+  furthestRightPos: 8.9
   moveToPositionAction:
     m_Name: Move To Position
     m_Type: 0

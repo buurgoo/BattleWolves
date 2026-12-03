@@ -1,5 +1,6 @@
 using System;
 using UnityEngine.UI;
+using TMPro;
 using UnityEngine;
 
 public class SkillsManager : MonoBehaviour
@@ -7,6 +8,9 @@ public class SkillsManager : MonoBehaviour
     [SerializeField] private WolfHomeController wolf;
     [SerializeField] private GameObject skillMenu;
     [SerializeField] private Button[] skillButtons;
+
+    [SerializeField] private Color equippedColor = new Color32(217, 24, 46, 255);
+    [SerializeField] private Color normalColor = new Color32(219, 202, 201, 255);
 
     public void OnEquipBiteButtonClicked()
     {
@@ -82,7 +86,34 @@ public class SkillsManager : MonoBehaviour
             return;
         }
 
+        UpdateButtons();
         Debug.Log($"Equip status changed: {skill}");
+    }
+
+    private bool IsEquipped(Type skillType)
+    {
+        return WolfSessionData.skill1 == skillType ||
+            WolfSessionData.skill2 == skillType ||
+            WolfSessionData.skill3 == skillType ||
+            WolfSessionData.skill4 == skillType;
+    }
+
+    private Type GetSkillType(SkillLevel skill)
+    {
+        return skill switch
+        {
+            SkillLevel.Bite => typeof(Bite),
+            SkillLevel.Rage => typeof(Rage),
+            SkillLevel.Go_for_the_Throat => typeof(GoForThroat),
+            SkillLevel.Body_Slam => typeof(BodySlam),
+            SkillLevel.Lick_your_Wounds => typeof(LickWounds),
+            SkillLevel.Intimidate => typeof(Intimidate),
+            SkillLevel.Scratch => typeof(Scratch),
+            SkillLevel.Strike_Back => typeof(PrepareStrike),
+            SkillLevel.Finish_off_the_Wounded => typeof(FinishOff),
+            SkillLevel.Strike => typeof(Strike),
+            _ => typeof(Wait)
+        };
     }
 
     public void OnCloseButtonClicked()
@@ -101,7 +132,14 @@ public class SkillsManager : MonoBehaviour
     private void UpdateButtons()
     {
         for (int i = 0; i < skillButtons.Length; i++)
-            skillButtons[i].interactable = SkillsInventory.HasSkill((SkillLevel)i);
+        {
+            SkillLevel skill = (SkillLevel)i;
+            Type skillType = GetSkillType(skill);
+            bool equipped = IsEquipped(skillType);
+            skillButtons[i].interactable = SkillsInventory.HasSkill(skill);
+            TMP_Text text = skillButtons[i].GetComponentInChildren<TMP_Text>();
+            text.color = equipped ? equippedColor : normalColor;
+        }
     }
 
     public void CloseMenu()

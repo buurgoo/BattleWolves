@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class WolfWalkState : BaseWolfState
 {
@@ -15,10 +16,10 @@ public class WolfWalkState : BaseWolfState
     {
         float move = wolf.GetMove();
 
-        Vector3 scale = wolf.transform.localScale;
-        if (move > 0) scale.x = Mathf.Abs(scale.x);
-        else if (move < 0) scale.x = -Mathf.Abs(scale.x);
-        wolf.transform.localScale = scale;
+        //Vector3 scale = wolf.transform.localScale;
+        //if (move > 0) scale.x = Mathf.Abs(scale.x);
+        //else if (move < 0) scale.x = -Mathf.Abs(scale.x);
+        //wolf.transform.localScale = scale;
 
         wolf.rb.linearVelocity = new Vector2(move * speed, 0f);    
     }

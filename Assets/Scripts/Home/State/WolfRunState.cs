@@ -8,7 +8,7 @@ public class WolfRunState : BaseWolfState
 
     public override void EnterState()
     {
-        //wolf.animator.SetBool("isRunning", true);
+        wolf.animator.SetBool("isRunning", true);
     }
 
     public override void FixedUpdateState()
@@ -20,6 +20,6 @@ public class WolfRunState : BaseWolfState
     public override void EndState()
     {
         wolf.rb.linearVelocity = Vector2.zero;
-        //wolf.animator.SetBool("isRunning", false);
+        wolf.animator.SetBool("isRunning", false);
     }
 }

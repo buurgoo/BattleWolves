@@ -98,6 +98,9 @@ public class WolfHomeController : MonoBehaviour
 
     private void Update()
     {
+        if (faceDirection == 1) { GetComponent<SpriteRenderer>().flipX = false; }
+        else { GetComponent<SpriteRenderer>().flipX = true; }
+
         if (callAction.triggered)
         {
             float moveTo = moveToPositionAction.ReadValue<float>();
